@@ -1,0 +1,494 @@
+/* ==========================================================================
+   1. RESET
+   Quita los estilos por defecto del navegador para partir de cero.
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box; /* el padding y el borde no suman al ancho */
+  margin: 0;
+  padding: 0;
+}
+
+img,
+input,
+textarea,
+button {
+  max-width: 100%;
+  font: inherit; /* heredan la tipografía del documento */
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+/* ==========================================================================
+   2. VARIABLES (:root)
+   Tema claro por defecto. El tema oscuro redefine estas mismas variables
+   en la sección 3 (tema oscuro), sin repetir reglas.
+   ========================================================================== */
+
+:root {
+  /* Colores */
+  --color-fondo: #F7F7F4;
+  --color-superficie: #FFFFFF;
+  --color-texto: #202020;
+  --color-texto-secundario: #666666;
+  --color-acento: #55705B;
+  --color-sobre-acento: #FFFFFF; /* texto sobre el acento (botones) */
+  --color-borde: #D9D9D3;
+  --color-sombra: rgba(32, 32, 32, 0.06);
+  --color-fondo-logo: #1E1E1E; /* fondo neutro oscuro del logotipo, igual en ambos temas */
+
+  /* Tipografía del sistema */
+  --fuente-base: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  /* Espaciado, radio y anchura */
+  --espacio-s: 0.5rem;
+  --espacio-m: 1rem;
+  --espacio-l: 2rem;
+  --espacio-xl: 4rem;
+  --radio: 6px;
+  --ancho-maximo: 1080px;
+}
+
+/* ==========================================================================
+   3. BASE Y TEMA OSCURO
+   ========================================================================== */
+
+body {
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: var(--fuente-base);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* Contenedor centrado: el ancho máximo evita líneas de texto demasiado largas */
+.contenedor {
+  max-width: var(--ancho-maximo);
+  margin: 0 auto;
+  padding: 0 var(--espacio-m);
+}
+
+.pagina {
+  min-height: 100vh;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+}
+
+/* Tema oscuro: si la casilla #tema está marcada, el selector ~ (hermano general)
+   redefine las variables en .pagina. Todo lo que usa var() cambia a la vez. */
+#tema:checked ~ .pagina {
+  --color-fondo: #141414;
+  --color-superficie: #1E1E1E;
+  --color-texto: #EEEEEB;
+  --color-texto-secundario: #B0B0B0;
+  --color-acento: #9DB9A0;
+  --color-sobre-acento: #141414;
+  --color-borde: #333333;
+  --color-sombra: rgba(0, 0, 0, 0.4);
+}
+
+/* Casilla oculta visualmente pero accesible con teclado y lectores de pantalla */
+.tema-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%); /* recorta la casilla hasta dejarla invisible */
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   4. CABECERA Y NAVEGACIÓN (Flexbox)
+   ========================================================================== */
+
+.cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-m);
+  padding-top: var(--espacio-m);
+  padding-bottom: var(--espacio-m);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.marca {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.navegacion {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-m);
+}
+
+.navegacion a {
+  color: var(--color-texto-secundario);
+  text-decoration: none;
+}
+
+.navegacion a:hover {
+  color: var(--color-acento);
+}
+
+/* Interruptor de tema */
+.selector-tema {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-s);
+  color: var(--color-texto-secundario);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+/* Pista del interruptor */
+.interruptor {
+  position: relative;
+  display: inline-block;
+  width: 2.5rem;
+  height: 1.4rem;
+  border: 1px solid var(--color-texto-secundario);
+  border-radius: 999px;
+  background-color: var(--color-superficie);
+}
+
+/* Círculo del interruptor (pseudoelemento ::after) */
+.interruptor::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0.2rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background-color: var(--color-acento);
+  transform: translateY(-50%);
+}
+
+/* Casilla marcada: el círculo se desplaza a la derecha */
+#tema:checked ~ .pagina .interruptor::after {
+  transform: translate(1.1rem, -50%);
+}
+
+/* Foco por teclado visible sobre el interruptor */
+#tema:focus-visible ~ .pagina .interruptor {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 3px;
+}
+
+/* Texto del interruptor: se muestra solo el que indica la acción al pulsarlo.
+   Sin marcar (tema claro): "Tema oscuro". Marcada (tema oscuro): "Tema claro". */
+.texto-tema-claro {
+  display: none;
+}
+
+#tema:checked ~ .pagina .texto-tema-oscuro {
+  display: none;
+}
+
+#tema:checked ~ .pagina .texto-tema-claro {
+  display: inline;
+}
+
+/* ==========================================================================
+   5. HERO
+   ========================================================================== */
+
+.hero {
+  padding-top: var(--espacio-xl);
+  max-width: 44rem;
+}
+
+.kicker {
+  margin-bottom: var(--espacio-m);
+  color: var(--color-acento);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.hero-texto {
+  margin-top: var(--espacio-m);
+  margin-bottom: var(--espacio-l);
+  color: var(--color-texto-secundario);
+  font-size: 1.2rem;
+}
+
+/* ==========================================================================
+   6. BOTONES, SECCIONES Y TEXTO COMÚN
+   ========================================================================== */
+
+.boton {
+  display: inline-block;
+  padding: 0.7rem 1.2rem;
+  border: 1px solid var(--color-acento);
+  border-radius: var(--radio);
+  background-color: var(--color-acento);
+  color: var(--color-sobre-acento);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.seccion {
+  padding-top: var(--espacio-xl);
+}
+
+.titulo-seccion {
+  margin-bottom: var(--espacio-l);
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
+.subtitulo {
+  margin-top: var(--espacio-l);
+  margin-bottom: var(--espacio-m);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.texto-largo {
+  max-width: 40rem;
+  color: var(--color-texto-secundario);
+}
+
+.enlace {
+  color: var(--color-acento);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   7. PORTAFOLIO (CSS Grid)
+   Móvil: 1 columna. Tablet y escritorio: 2 columnas (ver media queries).
+   ========================================================================== */
+
+.galeria {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espacio-l);
+}
+
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  background-color: var(--color-superficie);
+  box-shadow: 0 1px 2px var(--color-sombra);
+}
+
+/* Las cuatro imágenes tienen la misma altura, así que la misma relación de aspecto.
+   object-fit: cover recorta la imagen para llenar el hueco sin deformarla. */
+.tarjeta-imagen {
+  display: block;
+  width: 100%;
+  height: 14rem;
+  object-fit: cover;
+  object-position: center;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+/* El logotipo se muestra entero (contain), sin recortar, sobre un fondo neutro */
+.tarjeta-imagen-logo {
+  object-fit: contain;
+  padding: var(--espacio-m);
+  background-color: var(--color-fondo-logo);
+}
+
+/* Imagen que enlaza a la web del proyecto: el enlace ocupa toda la imagen */
+.imagen-enlace {
+  display: block;
+}
+
+/* Foco visible al navegar con teclado sobre la imagen enlazada */
+.imagen-enlace:focus-visible {
+  outline: 2px solid var(--color-acento);
+  outline-offset: -4px;
+}
+
+.tarjeta-cuerpo {
+  display: flex;
+  flex: 1; /* ocupa el alto de la tarjeta para alinear los enlaces abajo */
+  flex-direction: column;
+  gap: var(--espacio-s);
+  padding: var(--espacio-l);
+}
+
+/* Etiqueta de categoría */
+.insignia {
+  align-self: flex-start;
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--color-borde);
+  border-radius: 999px;
+  color: var(--color-texto-secundario);
+  font-size: 0.75rem;
+}
+
+.tarjeta h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.tarjeta p {
+  color: var(--color-texto-secundario);
+}
+
+/* Las dos primeras tarjetas tienen más peso visual */
+.tarjeta-destacada h3 {
+  font-size: 1.5rem;
+}
+
+.tecnologias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.tecnologias li {
+  padding: 0.1rem 0.5rem;
+  border: 1px solid var(--color-borde);
+  border-radius: 4px;
+  color: var(--color-texto-secundario);
+  font-size: 0.8rem;
+}
+
+/* Tecnologías previstas: borde discontinuo para distinguirlas de las actuales */
+.tecnologias-previstas li {
+  border-style: dashed;
+}
+
+/* Etiqueta que introduce cada lista de tecnologías dentro de una tarjeta */
+.etiqueta-lista {
+  margin-top: var(--espacio-s);
+  color: var(--color-texto-secundario);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* margin-top: auto empuja los enlaces hasta el final de la tarjeta */
+.tarjeta .enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-m);
+  margin-top: auto;
+  padding-top: var(--espacio-s);
+}
+
+/* ==========================================================================
+   8. CONTACTO Y FORMULARIO
+   ========================================================================== */
+
+.contacto {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espacio-l);
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-m);
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.campo label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* Borde de campo con color de texto secundario: contraste suficiente para identificar el campo */
+.campo input,
+.campo textarea {
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--color-texto-secundario);
+  border-radius: var(--radio);
+  background-color: var(--color-superficie);
+  color: var(--color-texto);
+}
+
+.campo textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+/* Nota discreta bajo el botón del formulario demostrativo */
+.nota-formulario {
+  color: var(--color-texto-secundario);
+  font-size: 0.85rem;
+}
+
+.campo input:focus,
+.campo textarea:focus {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   9. PIE
+   ========================================================================== */
+
+.pie {
+  margin-top: var(--espacio-xl);
+  border-top: 1px solid var(--color-borde);
+  color: var(--color-texto-secundario);
+  font-size: 0.9rem;
+}
+
+.pie-interior {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--espacio-m);
+  padding-top: var(--espacio-l);
+  padding-bottom: var(--espacio-l);
+}
+
+/* ==========================================================================
+   10. RESPONSIVE (mobile first: primero móvil, luego se amplía)
+   ========================================================================== */
+
+/* Tablet: 768 px o más */
+@media (min-width: 768px) {
+  .hero h1 {
+    font-size: 3.5rem;
+  }
+
+  .galeria {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .contacto {
+    grid-template-columns: 1fr 1.4fr;
+    gap: var(--espacio-xl);
+  }
+}
+
+/* Escritorio: 1024 px o más */
+@media (min-width: 1024px) {
+  .hero h1 {
+    font-size: 4.5rem;
+  }
+}

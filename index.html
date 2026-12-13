@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <!-- Codificación de caracteres y escala de la pantalla en móviles -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Álvaro Gómez Ruiz | Portafolio</title>
+    <meta name="description" content="Portafolio de Álvaro Gómez Ruiz, estudiante de Desarrollo de Aplicaciones Multiplataforma, con proyectos de inteligencia artificial, aplicaciones web y Java.">
+    <meta name="author" content="Álvaro Gómez Ruiz">
+    <meta name="keywords" content="portafolio, desarrollo de aplicaciones, HTML, CSS, Java, Python, Next.js, Supabase, inteligencia artificial">
+
+    <!-- Hoja de estilos externa: styles.css está en la misma carpeta -->
+    <link rel="stylesheet" href="styles.css">
+  </head>
+
+  <body>
+    <!-- Casilla del tema: va antes de .pagina para que el selector ~ (hermano general) pueda usarla -->
+    <input type="checkbox" id="tema" class="tema-input">
+
+    <div class="pagina">
+      <header class="cabecera contenedor">
+        <a href="#inicio" class="marca">Álvaro Gómez Ruiz</a>
+
+        <nav class="navegacion" aria-label="Principal">
+          <a href="#proyectos">Proyectos</a>
+          <a href="#sobre-mi">Sobre mí</a>
+          <a href="#contacto">Contacto</a>
+        </nav>
+
+        <!-- Interruptor: el label está asociado a la casilla con for="tema".
+             Solo se muestra un texto a la vez: el que indica la acción al pulsar. -->
+        <label for="tema" class="selector-tema">
+          <span class="texto-tema-oscuro">Tema oscuro</span>
+          <span class="texto-tema-claro">Tema claro</span>
+          <span class="interruptor" aria-hidden="true"></span>
+        </label>
+      </header>
+
+      <main id="inicio" class="contenedor">
+
+        <!-- Hero tipográfico -->
+        <section class="hero" aria-labelledby="titulo-hero">
+          <p class="kicker">Portafolio personal</p>
+          <h1 id="titulo-hero">Álvaro Gómez Ruiz</h1>
+          <p class="hero-texto">Estudiante de Desarrollo de Aplicaciones Multiplataforma, interesado en programación, inteligencia artificial y ciencia de datos.</p>
+          <a href="#proyectos" class="boton">Ver proyectos</a>
+        </section>
+
+        <!-- Proyectos seleccionados: CSS Grid -->
+        <section id="proyectos" class="seccion" aria-labelledby="titulo-proyectos">
+          <h2 id="titulo-proyectos" class="titulo-seccion">Proyectos seleccionados</h2>
+
+          <div class="galeria">
+
+            <article class="tarjeta tarjeta-destacada">
+              <!-- La imagen enlaza a la web del proyecto, en una pestaña nueva -->
+              <a class="imagen-enlace" href="https://nexuslens.es/" target="_blank" rel="noopener noreferrer">
+                <img class="tarjeta-imagen" src="resources/nexus.webp"
+                  alt="Captura de la página principal de N-E-X-U-S: un orbe de puntos luminosos centrado sobre fondo azul muy oscuro. Enlaza a nexuslens.es.">
+              </a>
+              <div class="tarjeta-cuerpo">
+                <p class="insignia">Inteligencia artificial · En desarrollo</p>
+                <h3>N-E-X-U-S</h3>
+                <p>NEXUS es un proyecto en desarrollo orientado a la recomendación de destinos turísticos económicos mediante búsqueda semántica y similitud visual a partir de imágenes y texto.</p>
+
+                <p class="etiqueta-lista">Tecnologías actuales</p>
+                <ul class="tecnologias" aria-label="Tecnologías actuales">
+                  <li>Python</li>
+                  <li>PyTorch</li>
+                  <li>CLIP</li>
+                  <li>Transformers 4.36.2</li>
+                  <li>Qdrant</li>
+                  <li>FastAPI</li>
+                  <li>React</li>
+                  <li>Three.js</li>
+                  <li>Tailwind CSS</li>
+                </ul>
+
+                <p class="etiqueta-lista">Previstas en la arquitectura</p>
+                <ul class="tecnologias tecnologias-previstas" aria-label="Tecnologías previstas">
+                  <li>PostgreSQL</li>
+                  <li>Redis</li>
+                </ul>
+
+                <p class="enlaces">
+                  <a class="enlace" href="https://nexuslens.es/" target="_blank" rel="noopener noreferrer">Web</a>
+                  <a class="enlace" href="https://github.com/AlvaroGomezRuiz/N-E-X-U-S" target="_blank" rel="noopener noreferrer">Repositorio en GitHub</a>
+                </p>
+              </div>
+            </article>
+
+            <article class="tarjeta tarjeta-destacada">
+              <!-- La imagen enlaza a la web pública de la clínica, en una pestaña nueva -->
+              <a class="imagen-enlace" href="https://ampsicologia.es/" target="_blank" rel="noopener noreferrer">
+                <img class="tarjeta-imagen" src="resources/clinica-almudena.webp"
+                  alt="Captura de la página principal de Clínica Almudena Marchesi, con un bosque como fondo y el titular «Un espacio para acompañarte en tu proceso». Enlaza a ampsicologia.es.">
+              </a>
+              <div class="tarjeta-cuerpo">
+                <p class="insignia">Aplicación web full-stack</p>
+                <h3>Clínica Almudena Marchesi</h3>
+                <p>Plataforma digital para una consulta de psicología, con web pública, portal del paciente y panel de administración. Incluye gestión de citas, pagos, facturación, comunicación y recursos.</p>
+                <ul class="tecnologias" aria-label="Tecnologías">
+                  <li>Next.js</li>
+                  <li>React</li>
+                  <li>Tailwind CSS</li>
+                  <li>Supabase</li>
+                  <li>Stripe</li>
+                </ul>
+                <p class="enlaces">
+                  <a class="enlace" href="https://ampsicologia.es/" target="_blank" rel="noopener noreferrer">Web pública</a>
+                  <a class="enlace" href="https://github.com/AlvaroGomezRuiz/clinica_almudena_marchesi" target="_blank" rel="noopener noreferrer">Repositorio en GitHub</a>
+                </p>
+              </div>
+            </article>
+
+            <article class="tarjeta">
+              <img class="tarjeta-imagen" src="resources/fitbit.webp"
+                alt="Fotografía representativa de un dispositivo de seguimiento de actividad en cuatro colores.">
+              <div class="tarjeta-cuerpo">
+                <p class="insignia">Salud y seguimiento</p>
+                <h3>Fitbit Health Node</h3>
+                <p>Proyecto relacionado con el seguimiento de actividad y datos de salud.</p>
+                <ul class="tecnologias" aria-label="Tecnologías">
+                  <li>Next.js</li>
+                  <li>TypeScript</li>
+                  <li>Supabase</li>
+                </ul>
+                <p class="enlaces">
+                  <a class="enlace" href="https://github.com/AlvaroGomezRuiz/fitbit-healt-node" target="_blank" rel="noopener noreferrer">Repositorio en GitHub</a>
+                </p>
+              </div>
+            </article>
+
+            <article class="tarjeta">
+              <!-- Logotipo: se muestra completo con object-fit: contain sobre fondo neutro -->
+              <img class="tarjeta-imagen tarjeta-imagen-logo" src="resources/thepower-prometeo.webp"
+                alt="Logotipo de thePower FP sobre fondo oscuro neutro.">
+              <div class="tarjeta-cuerpo">
+                <p class="insignia">Proyecto académico · DAM</p>
+                <h3>Gestión de cafetería</h3>
+                <p>Aplicación de consola en Java para gestionar tickets, clientes, camareros, productos y descuentos. Usa encapsulación, herencia, interfaces, composición, Maven y pruebas JUnit.</p>
+                <ul class="tecnologias" aria-label="Tecnologías">
+                  <li>Java</li>
+                  <li>Maven</li>
+                  <li>JUnit</li>
+                </ul>
+                <p class="enlaces">
+                  <a class="enlace" href="https://github.com/AlvaroGomezRuiz/gestion-cafeteria-java" target="_blank" rel="noopener noreferrer">Repositorio en GitHub</a>
+                </p>
+              </div>
+            </article>
+
+          </div>
+        </section>
+
+        <!-- Sobre mí y tecnologías -->
+        <section id="sobre-mi" class="seccion" aria-labelledby="titulo-sobre-mi">
+          <h2 id="titulo-sobre-mi" class="titulo-seccion">Sobre mí</h2>
+          <p class="texto-largo">Soy estudiante de Desarrollo de Aplicaciones Multiplataforma. Me interesan la programación, la inteligencia artificial y la ciencia de datos.</p>
+          <h3 class="subtitulo">Tecnologías</h3>
+          <ul class="tecnologias">
+            <li>HTML5</li>
+            <li>CSS3</li>
+            <li>Java</li>
+            <li>Maven</li>
+            <li>JUnit</li>
+            <li>Python</li>
+            <li>PyTorch</li>
+            <li>CLIP</li>
+            <li>Transformers</li>
+            <li>Qdrant</li>
+            <li>FastAPI</li>
+            <li>TypeScript</li>
+            <li>React</li>
+            <li>Next.js</li>
+            <li>Three.js</li>
+            <li>Tailwind CSS</li>
+            <li>Supabase</li>
+            <li>Stripe</li>
+          </ul>
+        </section>
+
+        <!-- Contacto en dos columnas: información y formulario -->
+        <section id="contacto" class="seccion contacto" aria-labelledby="titulo-contacto">
+          <div class="contacto-info">
+            <h2 id="titulo-contacto" class="titulo-seccion">Contacto</h2>
+            <p class="texto-largo">Puedes revisar el código de mis proyectos y mi actividad en GitHub.</p>
+            <p><a class="enlace" href="https://github.com/AlvaroGomezRuiz" target="_blank" rel="noopener noreferrer">github.com/AlvaroGomezRuiz</a></p>
+          </div>
+
+          <!-- Formulario demostrativo: sin atributos name, así los datos no aparecen en la URL -->
+          <form class="formulario">
+            <div class="campo">
+              <label for="nombre">Nombre</label>
+              <input type="text" id="nombre" autocomplete="name" required>
+            </div>
+            <div class="campo">
+              <label for="email">Correo electrónico</label>
+              <input type="email" id="email" autocomplete="email" required>
+            </div>
+            <div class="campo">
+              <label for="mensaje">Mensaje</label>
+              <textarea id="mensaje" rows="5" minlength="10" required></textarea>
+            </div>
+            <button type="submit" class="boton">Enviar mensaje</button>
+            <p class="nota-formulario">Formulario demostrativo sin servicio de envío.</p>
+          </form>
+        </section>
+
+      </main>
+
+      <footer class="pie">
+        <div class="contenedor pie-interior">
+          <p>&copy; 2026 Álvaro Gómez Ruiz</p>
+          <nav aria-label="Redes">
+            <a class="enlace" href="https://github.com/AlvaroGomezRuiz" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </nav>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
