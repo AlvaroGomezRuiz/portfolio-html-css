@@ -33,4 +33,4 @@ Abre `index.html` en un navegador web. No necesita instalación ni dependencias.
 
 ## Publicación
 
-GitHub Pages: pendiente de activar. Cuando esté disponible, la dirección será https://alvarogomezruiz.github.io/portfolio-html-css/
+GitHub Pages está activo en https://alvarogomezruiz.github.io/portfolio-html-css/
